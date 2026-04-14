@@ -1,0 +1,43 @@
+{
+  "name": "vien-phat-hoc-v3",
+  "version": 3,
+  "ppm": {
+    "version": 1,
+    "scope": "project"
+  },
+  "hash": "j9UFcwQORf",
+  "updated_at": "2026-02-18T06:24:21Z",
+  "history": [
+    {
+      "version": 1,
+      "hash": "gZbsmUfKmi",
+      "datetime": "2026-02-18T06:20:40Z",
+      "comment": "ppm init"
+    },
+    {
+      "version": 2,
+      "hash": "DG5Dle48EP",
+      "datetime": "2026-02-18T06:24:21Z",
+      "comment": "ppm install sites bodephatquoc"
+    },
+    {
+      "version": 3,
+      "hash": "j9UFcwQORf",
+      "datetime": "2026-02-18T06:24:21Z",
+      "comment": "ppm install sites bodephatquoc"
+    }
+  ],
+  "packages": {
+    "sites": {
+      "version": 1,
+      "meta": {
+        "arg": "bodephatquoc"
+      },
+      "hash": "j9UFcwQORf",
+      "installed_at": "2026-02-18T06:24:21Z",
+      "install": "install/sites/install.py",
+      "remove": null
+    }
+  },
+  "dependencies": {}
+}
