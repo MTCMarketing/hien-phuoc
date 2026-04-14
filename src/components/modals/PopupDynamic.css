@@ -1,0 +1,228 @@
+/* PopupDynamic.css */
+.popup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    animation: popupFadeIn 0.3s ease-out;
+}
+
+.popup-content {
+    background: #ffffff;
+    padding: 2.5rem;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 420px;
+    position: relative;
+    box-shadow:
+        0 20px 25px -5px rgba(0, 0, 0, 0.1),
+        0 10px 10px -5px rgba(0, 0, 0, 0.04),
+        0 0 0 1px rgba(0, 0, 0, 0.05);
+    text-align: center;
+    animation: popupScaleUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.popup-icon-header {
+    margin-bottom: 1.5rem;
+    display: inline-flex;
+    padding: 1.25rem;
+    border-radius: 50%;
+    transition: transform 0.3s ease;
+}
+
+.popup-icon-header:hover {
+    transform: scale(1.1);
+}
+
+.popup-icon-header.warning {
+    background: #fffbeb;
+    color: #f59e0b;
+}
+
+.popup-icon-header.error {
+    background: #fef2f2;
+    color: #ef4444;
+}
+
+.popup-icon-header.success {
+    background: #ecfdf5;
+    color: #10b981;
+}
+
+.popup-icon-header.info {
+    background: #eff6ff;
+    color: #3b82f6;
+}
+
+.popup-title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #111827;
+    margin-bottom: 0.75rem;
+    letter-spacing: -0.025em;
+}
+
+.popup-subtitle {
+    font-size: 1rem;
+    color: #4b5563;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+}
+
+.popup-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.popup-btn {
+    padding: 0.875rem 1.5rem;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.popup-btn:active {
+    transform: scale(0.98);
+}
+
+.popup-btn.danger {
+    background: #ef4444;
+    color: white;
+}
+
+.popup-btn.danger:hover {
+    background: #dc2626;
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.2);
+}
+
+.popup-btn.primary {
+    background: #E6B422;
+    color: white;
+}
+
+.popup-btn.primary:hover {
+    background: #d4a31d;
+    box-shadow: 0 4px 12px rgba(230, 180, 34, 0.2);
+}
+
+.popup-btn.secondary {
+    background: #f3f4f6;
+    color: #374151;
+}
+
+.popup-btn.secondary:hover {
+    background: #e5e7eb;
+}
+
+.popup-btn.active {
+    opacity: 0.85;
+    cursor: wait;
+}
+
+.popup-btn.response {
+    background: #10b981;
+    color: white;
+}
+
+.btn-spinner {
+    width: 18px;
+    height: 18px;
+    border: 2.5px solid currentColor;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: popupSpin 0.7s linear infinite;
+}
+
+.popup-status {
+    margin-top: 1.5rem;
+    font-size: 0.875rem;
+    color: #ef4444;
+    padding: 0.75rem 1rem;
+    background: #fef2f2;
+    border-radius: 10px;
+    border: 1px solid #fee2e2;
+    animation: popupShake 0.4s ease-in-out;
+}
+
+.popup-close-x {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.25rem;
+    background: transparent;
+    border: none;
+    color: #9ca3af;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 50%;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.popup-close-x:hover {
+    background: #f3f4f6;
+    color: #4b5563;
+    transform: rotate(90deg);
+}
+
+@keyframes popupFadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes popupScaleUp {
+    from {
+        transform: scale(0.9) translateY(10px);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1) translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes popupSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes popupShake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-4px);
+    }
+
+    75% {
+        transform: translateX(4px);
+    }
+}

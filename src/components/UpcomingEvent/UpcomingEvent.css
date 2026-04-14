@@ -1,0 +1,145 @@
+.ue-section {
+    padding: 2rem 2rem 0 2rem;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.ue-container {
+    max-width: 1280px;
+    width: 100%;
+}
+
+.ue-card {
+    /* Richer Gold Gradient matching reference */
+    background: linear-gradient(90deg, #D9B346 0%, #C69C2D 50%, #B6860B 100%);
+    border-radius: 20px;
+    padding: 2rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #5D4300;
+    box-shadow: 0 4px 15px rgba(182, 134, 11, 0.2);
+}
+
+.ue-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.ue-label {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    color: #78350F;
+    /* Dark Reddish Brown (Amber-900) */
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.ue-title {
+    font-family: var(--font-serif);
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #78350F;
+    /* Dark Reddish Brown (Amber-900) */
+    margin: 0;
+    line-height: 1.2;
+}
+
+.ue-schedule {
+    display: flex;
+    gap: 4rem;
+}
+
+.ue-schedule-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.25rem;
+    /* Ensure no background overrides from global styles */
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+}
+
+.ue-location {
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    color: #FFFFFF;
+    font-weight: 500;
+    opacity: 0.95;
+    margin-bottom: 0.1rem;
+}
+
+.ue-type {
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    color: #FFFFFF;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.ue-date {
+    background-color: rgba(85, 55, 15, 0.35);
+    /* Darker brownish overlay */
+    color: #FFFFFF;
+    padding: 0.5rem 1.75rem;
+    /* Wider pill */
+    border-radius: 100px;
+    /* Full pill shape */
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 1rem;
+    min-width: 140px;
+}
+
+@media (max-width: 900px) {
+    .ue-card {
+        flex-direction: column;
+        padding: 2rem;
+        gap: 2rem;
+        text-align: center;
+    }
+
+    .ue-info {
+        align-items: center;
+    }
+
+    .ue-title {
+        font-size: 2rem;
+    }
+
+    .ue-schedule {
+        flex-direction: column;
+        gap: 1.5rem;
+        width: 100%;
+    }
+
+    .ue-schedule-item {
+        width: 100%;
+    }
+
+    .ue-date {
+        width: 100%;
+        max-width: 250px;
+    }
+}
+
+@media (max-width: 480px) {
+    .ue-section {
+        padding: 1.5rem 1rem 0 1rem;
+    }
+
+    .ue-card {
+        padding: 1.5rem;
+        border-radius: 12px;
+    }
+
+    .ue-title {
+        font-size: 1.75rem;
+    }
+}

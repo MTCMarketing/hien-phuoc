@@ -1,0 +1,202 @@
+/* Reset Password Template Styles - Matches Login Branding */
+
+.reset-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f8f9fa;
+    background-image: radial-gradient(#E6B422 0.5px, transparent 0.5px);
+    background-size: 24px 24px;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    padding: 20px;
+}
+
+.reset-card {
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    padding: 48px;
+    width: 100%;
+    max-width: 440px;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.reset-header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.reset-icon-box {
+    width: 64px;
+    height: 64px;
+    background: #E6B422;
+    border-radius: 12px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(230, 180, 34, 0.2);
+}
+
+.reset-title {
+    color: #111827;
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.reset-subtitle {
+    color: #6b7280;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.reset-success {
+    background: #ecfdf5;
+    border: 1px solid #d1fae5;
+    color: #059669;
+    padding: 16px;
+    border-radius: 10px;
+    font-size: 14px;
+    margin-bottom: 24px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+.reset-error {
+    background: #fef2f2;
+    border: 1px solid #fee2e2;
+    color: #dc2626;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 14px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.reset-form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-label {
+    color: #374151;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.reset-input {
+    width: 100%;
+    background: #ffffff;
+    border: 1.5px solid #d1d5db;
+    border-radius: 10px;
+    padding: 12px 16px;
+    color: #111827;
+    font-size: 15px;
+    transition: all 0.2s ease;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.reset-input:focus {
+    border-color: #E6B422;
+    box-shadow: 0 0 0 4px rgba(230, 180, 34, 0.15);
+}
+
+.reset-button {
+    width: 100%;
+    padding: 14px;
+    background: #E6B422;
+    border: none;
+    border-radius: 10px;
+    color: #1f2937;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.reset-button:hover:not(:disabled) {
+    background: #d4a01f;
+    transform: translateY(-1px);
+}
+
+.reset-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.back-to-login {
+    text-align: center;
+    margin-top: 24px;
+}
+
+.login-link {
+    color: #d4a01f;
+    font-size: 14px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.login-link:hover {
+    text-decoration: underline;
+    color: #E6B422;
+}
+
+.loading-dots span {
+    width: 6px;
+    height: 6px;
+    background: #1f2937;
+    border-radius: 50%;
+    display: inline-block;
+    animation: bounce 1.4s infinite ease-in-out both;
+}
+
+.loading-dots span:nth-child(1) {
+    animation-delay: -0.32s;
+}
+
+.loading-dots span:nth-child(2) {
+    animation-delay: -0.16s;
+}
+
+@keyframes bounce {
+
+    0%,
+    80%,
+    100% {
+        transform: scale(0);
+    }
+
+    40% {
+        transform: scale(1.0);
+    }
+}

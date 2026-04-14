@@ -1,0 +1,156 @@
+.prayer-times-bar {
+  background: linear-gradient(135deg, var(--color-saffron) 0%, var(--color-dark-gold) 100%);
+  color: #ffffff;
+  /* White for clear contrast */
+  height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-sans);
+  font-size: 1.1rem;
+  /* Increased text size */
+  font-weight: 600;
+  /* Slightly stronger */
+  box-shadow: 0 2px 8px rgba(230, 180, 34, 0.25);
+  position: static;
+  z-index: 1001;
+  width: 100%;
+}
+
+.prayer-content {
+  width: 100%;
+  max-width: 1280px;
+  padding: 0 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.3s ease;
+}
+
+.mobile-only {
+  display: none;
+}
+
+.desktop-only {
+  display: inline;
+}
+
+.timezone-container {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.timezone-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.tz-label {
+  opacity: 0.95;
+  font-weight: 600;
+}
+
+.tz-time {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-family: monospace;
+  font-size: 0.95rem;
+  color: #ffffff;
+}
+
+.tz-divider {
+  opacity: 0.6;
+}
+
+.sbu-english-link {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  font-weight: 700;
+  color: #ffffff;
+  background: rgba(0, 0, 0, 0.15);
+  /* Dark overlay for better contrast */
+  padding: 6px 14px;
+  border-radius: 20px;
+  transition: all 0.2s ease;
+  font-size: 0.95rem;
+}
+
+.sbu-english-link:hover {
+  background: rgba(0, 0, 0, 0.25);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 768px) {
+  .prayer-times-bar {
+    height: 44px;
+    /* Slightly shorter to gain screen real estate */
+    padding: 0;
+  }
+
+  .prayer-content {
+    flex-direction: row;
+    /* Force single line */
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 0 0.5rem;
+    flex-wrap: nowrap;
+  }
+
+  .timezone-container {
+    gap: 0.5rem;
+    width: auto;
+  }
+
+  .timezone-item {
+    gap: 0.25rem;
+  }
+
+  .tz-label {
+    font-size: 0.85rem;
+  }
+
+  .tz-time {
+    font-size: 0.85rem;
+    padding: 2px 6px;
+  }
+
+  .tz-divider {
+    font-size: 0.8rem;
+    margin: 0 -2px;
+  }
+
+  .sbu-english-link {
+    width: auto;
+    padding: 4px 10px;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    scale: 0.95;
+    /* Subtle reduction */
+  }
+
+  .mobile-only {
+    display: inline;
+  }
+
+  .desktop-only {
+    display: none;
+  }
+}
+
+/* Extra small screens fix */
+@media (max-width: 380px) {
+  .prayer-content {
+    gap: 0.3rem;
+    scale: 0.9;
+  }
+
+  .tz-divider {
+    display: none;
+  }
+}

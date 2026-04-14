@@ -1,0 +1,247 @@
+:root {
+  --color-ivory: #f9f7f2;
+  --color-off-white: #f5f3ee;
+  --color-gold: #E6B422;
+  --color-saffron: #e6b422;
+  --color-light-gold: #E6B422;
+  --color-charcoal: #2c3e36;
+  --color-dark-green: #1a2a24;
+  --color-medium-gray: #6c757d;
+  --color-light-gray: #e9ecef;
+  --color-border: #dee2e6;
+  --font-serif: 'Times New Roman', Times, serif;
+  --font-sans: 'Helvetica Neue', Arial, sans-serif;
+}
+
+.scripture {
+  position: relative;
+  padding: 5rem 0;
+  background-image: var(--scripture-bg, url("/images/image_18.png"));
+  background-size: cover;
+  background-position: center;
+  background-attachment: scroll;
+  /* Better for mobile performance */
+  font-family: var(--font-sans);
+  color: #ffffff;
+}
+
+/* Dark overlay */
+.scripture-bg-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+/* Container */
+.scripture-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.support-header2 {
+  margin-top: -3rem;
+}
+
+/* Header */
+.support-header2 h2 {
+  font-family: var(--font-serif);
+  font-size: 38px;
+  font-weight: 400;
+  color: #ffffff;
+  margin-bottom: 18px;
+  line-height: 1.2;
+}
+
+.support-header2 h2 br {
+  display: none;
+}
+
+.scripture-title-line {
+  display: block;
+  width: 290px;
+  height: 5px;
+  background: var(--color-gold);
+  margin-bottom: 48px;
+}
+
+/* Grid */
+.scripture-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+/* Cards */
+.scripture-card {
+  background: rgba(150, 25, 19, .35);
+  padding: 2rem;
+  border-radius: 4px;
+}
+
+
+
+/* Headings */
+.scripture-card h3 {
+  color: var(--color-gold);
+  font-family: var(--font-sans);
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  letter-spacing: 0.5px;
+}
+
+.scripture-card h4 {
+  color: var(--color-gold);
+  font-family: var(--font-sans);
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 2rem 0 1rem;
+  letter-spacing: 0.3px;
+}
+
+/* Lists */
+.scripture-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.scripture-card li {
+  font-size: 1.05rem;
+  color: white;
+  margin-bottom: 0;
+  margin-left: 0;
+  font-weight: 400;
+}
+
+.scripture-item-link {
+  display: block;
+  color: #ffffff;
+  text-decoration: none;
+  padding: 0.6rem 0;
+  padding-left: 1rem;
+  line-height: 1.5;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.scripture-item-link::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: var(--color-gold);
+}
+
+.scripture-item-link:hover {
+  background: rgba(255, 255, 255, 0.1);
+  padding-left: 1.25rem;
+  color: var(--color-gold);
+}
+
+.scripture-item-link--disabled {
+  color: rgba(255, 255, 255, 0.72);
+  cursor: default;
+}
+
+.scripture-item-link--disabled:hover {
+  background: transparent;
+  padding-left: 1rem;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* Mobile Styles */
+@media (max-width: 768px) {
+  .scripture {
+    padding: 4rem 0;
+    background-size: cover;
+    background-position: center top;
+  }
+
+  .scripture-inner {
+    padding: 0 1.5rem;
+  }
+
+  .scripture-title-line {
+    display: none;
+  }
+
+  .support-header2 {
+    margin-left: 4px;
+    padding-left: 16px;
+    margin-top: -1rem;
+  }
+
+  .support-header2 h2 {
+    color: #ffffff;
+    font-size: 1.75rem;
+    font-weight: 400;
+    margin-bottom: 2.5rem;
+  }
+
+  .support-header2 h2 br {
+    display: block;
+  }
+
+  .scripture-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .scripture-card {
+    background: none;
+    padding: 1.25rem;
+    margin-top: -2rem;
+  }
+
+  .scripture-card h3,
+  .scripture-card h4:first-of-type {
+    background: rgba(150, 25, 19, 0.35);
+    padding: 0.75rem 1rem;
+    margin: 0;
+    border-radius: 4px 4px 0 0;
+    color: #ffffff;
+    font-size: 1.1rem;
+  }
+
+  .scripture-card h4:not(:first-of-type) {
+    background: rgba(150, 25, 19, 0.35);
+    padding: 0.75rem 1rem;
+    margin: 1.25rem 0 0 0;
+    border-radius: 4px 4px 0 0;
+    color: #ffffff;
+    font-size: 1.1rem;
+  }
+
+  .scripture-card h3+ul,
+  .scripture-card h4+ul {
+    background: rgba(150, 25, 19, 0.35);
+    padding: 0 1rem 1rem 1rem;
+    margin: 0;
+    border-radius: 0 0 4px 4px;
+  }
+
+  .scripture-card ul:not(:last-child) {
+    margin-bottom: 2.5rem;
+  }
+
+  .scripture-card li {
+    font-size: 1.05rem;
+    margin-left: 0;
+  }
+
+  .scripture-item-link {
+    padding: 1rem 0;
+    /* Extra large padding for mobile touch safety */
+    padding-left: 1.25rem;
+    font-size: 1.1rem;
+    line-height: 1.4;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .scripture-item-link:last-child {
+    border-bottom: none;
+  }
+}

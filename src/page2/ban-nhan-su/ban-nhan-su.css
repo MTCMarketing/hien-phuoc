@@ -1,0 +1,223 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --color-ivory: #f9f7f2;
+  --color-off-white: #f5f3ee;
+  --color-gold: #E6B422;
+  --color-saffron: #e6b422;
+  --color-charcoal: #2c3e36;
+  --color-dark-green: #1a2a24;
+  --color-light-gold: #f4e9cd;
+  --color-dark-gold: #9a7b00;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.nhansu {
+  font-family: var(--font-sans);
+  color: var(--color-ivory);
+}
+
+/* =====================
+   DESKTOP
+===================== */
+.nhansu-desktop {
+  background-image: url("/images/image_24.png");
+  background-size: cover;
+  background-position: center;
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  padding-top: 140px;
+  position: relative;
+}
+
+.nhansu-desktop::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  background: linear-gradient(to bottom, rgba(26, 42, 36, 0.7), transparent);
+  z-index: 1;
+}
+
+.nhansu-desktop-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  width: 100%;
+  position: relative;
+  z-index: 2;
+}
+
+.nhansu-col {
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.nhansu-title {
+  font-family: var(--font-serif);
+  color: var(--color-saffron);
+  font-size: 3rem;
+  font-weight: 600;
+  margin-bottom: 2rem;
+  text-align: left;
+  position: relative;
+  letter-spacing: 0.5px;
+}
+
+.nhansu-desktop .nhansu-title::after {
+  content: '';
+  position: absolute;
+  bottom: -12px;
+  left: 0;
+  width: 250px;
+  height: 4px;
+  background-color: var(--color-saffron);
+}
+
+.nhansu-col ol {
+  padding-left: 1.5rem;
+  margin: 0;
+  list-style: none;
+  counter-reset: item;
+}
+
+.nhansu-col li {
+  font-size: 1.3rem;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+  color: var(--color-ivory);
+  font-weight: 400;
+  position: relative;
+  padding-left: 2rem;
+  counter-increment: item;
+  font-weight: 400;
+}
+
+.nhansu-col li::before {
+  content: counter(item) ".";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--color-saffron);
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+
+
+
+/* =====================
+   MOBILE
+===================== */
+.nhansu-mobile {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .nhansu-desktop {
+    display: none;
+  }
+
+  .nhansu-mobile {
+    display: block;
+  }
+
+  .nhansu-mobile-header {
+    background-size: cover;
+    background-position: center;
+    padding: 2rem 1.5rem 3rem 1.5rem;
+    min-height: 50vh;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+    position: relative;
+  }
+
+  .nhansu-mobile-header::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 7%;
+    background: linear-gradient(to top, rgba(26, 42, 36, 0.8), transparent);
+    z-index: 1;
+  }
+
+  .nhansu-mobile-header .nhansu-title {
+    position: relative;
+    z-index: 2;
+    color: var(--color-saffron);
+  }
+
+  .nhansu-mobile-content {
+    background-color: var(--color-off-white);
+    padding: 2rem 1.5rem;
+    color: var(--color-charcoal);
+  }
+
+  .nhansu-mobile-content ol {
+    padding-left: 0.5rem;
+    margin: 0;
+    list-style: none;
+    counter-reset: item;
+  }
+
+  .nhansu-mobile-content li {
+    font-size: 1.25rem;
+    line-height: 1.6;
+    font-weight: 400;
+    margin-bottom: 1rem;
+    position: relative;
+    padding-left: 1.5rem;
+    counter-increment: item;
+    color: var(--color-charcoal);
+  }
+
+  .nhansu-mobile-content li::before {
+    content: counter(item) ".";
+    position: absolute;
+    left: 0;
+    top: 0;
+   
+    font-weight: 600;
+  }
+
+  .nhansu-title {
+    font-family: var(--font-serif);
+    font-size: 2.25rem;
+    font-weight: 600;
+    margin-bottom: 0;
+    color: var(--color-ivory);
+    letter-spacing: 0.5px;
+  }
+
+  .nhansu-title::after {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .nhansu-mobile-header {
+    padding: 1.5rem 1rem 2.5rem 1rem;
+    min-height: 60vh;
+  }
+
+  .nhansu-mobile-content {
+    padding: 1.5rem 1rem;
+  }
+
+  .nhansu-title {
+    font-size: 1.75rem;
+  }
+
+  .nhansu-mobile-content li {
+    font-size: 1.1rem;
+  }
+}

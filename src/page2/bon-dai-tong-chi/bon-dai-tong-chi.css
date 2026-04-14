@@ -1,0 +1,143 @@
+.tongchi-section {
+  width: 100%;
+  min-height: 120vh;
+  background-size: cover;
+  background-position: center top;
+  /* Keeps the head from being cut off */
+  background-repeat: no-repeat;
+  position: relative;
+  font-family: "Inter", sans-serif;
+  color: #ffffff;
+  display: flex;
+  align-items: flex-start;
+  padding-top: 15vh;
+}
+
+/* LEFT CONTENT CONTAINER */
+.tongchi-container {
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 2rem;
+  box-sizing: border-box;
+}
+
+/* TITLE */
+.tongchi-title {
+  font-size: 45px;
+  font-weight: 600;
+  color: #d4af37;
+  letter-spacing: 0.06em;
+  margin-bottom: 24px;
+}
+
+/* UNDERLINE */
+.tongchi-underline {
+  width: 360px;
+  height: 5px;
+  background: #d4af37;
+  margin-bottom: 90px;
+}
+
+/* DESCRIPTION */
+.tongchi-desc {
+  font-size: 22px;
+  margin-bottom: 30px;
+  opacity: 0.95;
+  line-height: 1.6;
+}
+
+/* LIST */
+.tongchi-list {
+  padding-left: 1.5rem;
+  /* Standard indentation for lists */
+  font-size: 20px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+.tongchi-list li {
+  margin-bottom: 12px;
+  padding-left: 0.5rem;
+}
+
+/* MOBILE WHITE CONTENT SECTION */
+.tongchi-mobile-content {
+  display: none;
+}
+
+.tongchi-mobile-container {
+  padding: 40px 20px;
+  background: #ffffff;
+  color: #333333;
+}
+
+/* =========================
+   MOBILE - Adjusted heading position and fixed overflow
+ ========================= */
+@media (max-width: 768px) {
+  .tongchi-section {
+    min-height: 53vh;
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+    /* Fix horizontal overflow */
+  }
+
+  .tongchi-container {
+    position: absolute;
+    bottom: 10px;
+    /* Moved slightly down from 20px */
+    left: 12px;
+    /* Moved slightly to the left from 20px */
+    padding: 0;
+    width: calc(100% - 24px);
+    /* Constraint to prevent overflow */
+    box-sizing: border-box;
+  }
+
+  .tongchi-title {
+    font-size: 28px;
+    margin-bottom: -15px;
+    margin-left: -10px;
+    word-wrap: break-word;
+    /* Ensure title doesn't overflow */
+  }
+
+  .tongchi-underline {
+    display: none;
+  }
+
+  /* Hide desktop content on mobile */
+  .tongchi-content-desktop {
+    display: none;
+  }
+
+  /* Show mobile content */
+  .tongchi-mobile-content {
+    display: block;
+    overflow-x: hidden;
+    /* Extra protection */
+  }
+
+  .tongchi-mobile-container .tongchi-desc,
+  .tongchi-mobile-container .tongchi-list {
+    font-size: 20px;
+    color: #333333;
+    line-height: 1.5;
+    margin-bottom: 16px;
+  }
+
+  .tongchi-mobile-container .tongchi-list li {
+    margin-bottom: 8px;
+  }
+}
+
+
+@media (max-width: 480px) {
+
+  .tongchi-container,
+  .tongchi-mobile-container {
+    padding: 30px 1rem;
+  }
+}

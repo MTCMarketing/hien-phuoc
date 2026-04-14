@@ -1,0 +1,23 @@
+/* Draft Preview Mode Styles */
+body[data-preview-mode] {
+    padding-top: 40px;
+}
+
+body[data-preview-mode="original"] .draft-only {
+    display: none !important;
+}
+
+body[data-preview-mode="draft"] .original-only {
+    display: none !important;
+}
+
+/* Smooth transitions for preview mode */
+body {
+    transition: padding-top 0.3s ease;
+}
+
+/* Ensure fixed elements account for the draft bar */
+body[data-preview-mode] .header.scrolled,
+body[data-preview-mode] .fixed-header {
+    top: 40px;
+}

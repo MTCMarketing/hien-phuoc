@@ -1,0 +1,105 @@
+/* Global Styles - Custom Yellow Scrollbar */
+
+:root {
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-accent: 'Playfair Display', Georgia, serif;
+
+  /* Legacy variable mapping for components */
+  --font-serif: var(--font-heading);
+  --font-sans: var(--font-body);
+}
+
+body {
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom Scrollbar for Webkit browsers (Chrome, Safari, Edge) */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 10px;
+  box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.1);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #E6B422 0%, #f4e9cd 50%, #E6B422 100%);
+  border-radius: 10px;
+  border: 2px solid #f1f1f1;
+  box-shadow: 0 2px 6px rgba(230, 180, 34, 0.3);
+  transition: all 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #d4a01f 0%, #E6B422 50%, #d4a01f 100%);
+  box-shadow: 0 4px 12px rgba(230, 180, 34, 0.5);
+  transform: scale(1.05);
+}
+
+::-webkit-scrollbar-thumb:active {
+  background: linear-gradient(135deg, #c2941c 0%, #d4a01f 50%, #c2941c 100%);
+}
+
+::-webkit-scrollbar-corner {
+  background: #f1f1f1;
+}
+
+/* Firefox Scrollbar */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: #E6B422 #f1f1f1;
+}
+
+/* Smooth scrolling for the entire page */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Enhanced scrollbar animation */
+@keyframes scrollbarGlow {
+  0% {
+    box-shadow: 0 2px 6px rgba(230, 180, 34, 0.3);
+  }
+
+  50% {
+    box-shadow: 0 4px 12px rgba(230, 180, 34, 0.6);
+  }
+
+  100% {
+    box-shadow: 0 2px 6px rgba(230, 180, 34, 0.3);
+  }
+}
+
+::-webkit-scrollbar-thumb:hover {
+  animation: scrollbarGlow 2s ease-in-out infinite;
+}
+
+/* Draft Preview Mode Styles */
+body[data-preview-mode] {
+  padding-top: 40px;
+}
+
+body[data-preview-mode="original"] .draft-only {
+  display: none !important;
+}
+
+body[data-preview-mode="draft"] .original-only {
+  display: none !important;
+}
+
+/* Smooth transitions for preview mode */
+body {
+  transition: padding-top 0.3s ease;
+}
+
+/* Ensure fixed elements account for the draft bar */
+body[data-preview-mode] .header.scrolled,
+body[data-preview-mode] .fixed-header {
+  top: 40px;
+}

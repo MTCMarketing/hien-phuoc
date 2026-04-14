@@ -1,0 +1,370 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Merriweather:ital,wght@0,300;0,400;1,300;1,400&family=Dancing+Script:wght@400;500;600;700&display=swap');
+
+:root {
+  --color-ivory: #f9f7f2;
+  --color-off-white: #f5f3ee;
+  --color-gold: #E6B422;
+  --color-saffron: #e6b422;
+  --color-charcoal: #2c3e36;
+  --color-dark-green: #1a2a24;
+  --color-light-gold: #f4e9cd;
+  --color-medium-gray: #6c757d;
+  --color-light-gray: #e9ecef;
+  --color-border: #dee2e6;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* DESKTOP VERSION */
+.roro-kgt-section {
+  padding: 5rem 0;
+  background-color: var(--color-off-white);
+  font-family: var(--font-sans);
+}
+
+.roro-kgt-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  /* align-items: start; REMOVED */
+}
+
+.quote-left,
+.quote-right {
+  color: rgb(150, 25, 19);
+  font-size: 1.5rem;
+  vertical-align: top;
+}
+
+.quote-left {
+  margin-right: 0.5rem;
+}
+
+.quote-right {
+  margin-left: 0.5rem;
+}
+
+/* CONTENT */
+.roro-kgt-content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 1rem 0;
+}
+
+.roro-kgt-title {
+  font-family: var(--font-serif);
+  font-size: 2.5rem;
+  font-weight: 400;
+  color: var(--color-dark-green);
+  line-height: 1.2;
+  margin-bottom: 1rem;
+  position: relative;
+  padding-bottom: 0.75rem;
+}
+
+.roro-kgt-underline {
+  display: block;
+  width: 250px;
+  height: 4px;
+  background-color: var(--color-gold);
+  margin-bottom: 2.5rem;
+}
+
+/* QUOTE */
+.roro-kgt-quote {
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.6rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #333;
+  margin-bottom: 3rem;
+  position: relative;
+  text-align: left;
+  padding: 0 1rem;
+}
+
+/* IMAGE */
+.roro-kgt-image {
+  height: 100%;
+  min-height: 500px;
+  overflow: hidden;
+  background-color: var(--color-light-gray);
+}
+
+.roro-kgt-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.5s ease;
+}
+
+.roro-kgt-image:hover img {
+  transform: scale(1.02);
+}
+
+/* CARDS */
+.roro-kgt-cards-heading {
+  font-family: var(--font-sans);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-dark-green);
+  text-align: left;
+  margin-bottom: 1.5rem;
+  position: relative;
+  padding-bottom: 0.5rem;
+  grid-column: 1 / -1;
+}
+
+.roro-kgt-cards-heading::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 40px;
+  height: 1px;
+  background-color: var(--color-light-gold);
+}
+
+.roro-kgt-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  margin-top: auto;
+}
+
+.roro-kgt-card {
+  display: flex;
+  flex-direction: column;
+  background-color: transparent;
+  transition: all 0.3s ease;
+}
+
+/* removed hover effect from cards */
+
+.roro-kgt-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background-color: #fceceb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed #e68d88;
+  border-radius: 4px;
+}
+
+.roro-kgt-thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.roro-kgt-thumb svg {
+  width: 48px;
+  height: 48px;
+  color: var(--color-medium-gray);
+  opacity: 0.6;
+}
+
+.roro-kgt-card h4 {
+  font-family: var(--font-sans);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #000;
+  line-height: 1.3;
+  margin: 0.75rem 0 0.25rem;
+}
+
+.roro-kgt-card p {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: #999;
+  margin: 0;
+  font-weight: 400;
+}
+
+/* MOBILE VERSION */
+.roro-kgt-header {
+  display: none;
+  background-size: cover;
+  background-position: center;
+  min-height: 100vh;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 32px 20px 60px 20px;
+}
+
+.roro-kgt-mobile-content {
+  display: none;
+  background-color: var(--color-off-white);
+  padding: 32px 20px;
+  color: var(--color-charcoal);
+  font-family: var(--font-sans);
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+  .roro-kgt-container {
+    gap: 2.5rem;
+  }
+
+  .roro-kgt-title {
+    font-size: 2rem;
+
+  }
+
+  .roro-kgt-image {
+    height: 100%;
+    min-height: 450px;
+  }
+
+  .roro-kgt-thumb {
+    height: 130px;
+  }
+}
+
+@media (max-width: 768px) {
+  .roro-kgt-section {
+    display: none;
+  }
+
+  .roro-kgt-header {
+    display: flex;
+    position: relative;
+    min-height: 60vh;
+    background-image: url('/images/iPhone_14___15_Pro_Max_-_9__12.png).png');
+  }
+
+  .roro-kgt-header::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 100%;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+    pointer-events: none;
+  }
+
+  .roro-kgt-mobile-content {
+    display: block;
+  }
+
+  .roro-kgt-title {
+    font-family: var(--font-serif);
+    color: var(--color-ivory);
+    font-size: 2rem;
+    margin-bottom: -2rem;
+    font-weight: 400;
+    position: relative;
+    z-index: 1;
+  }
+
+  .roro-kgt-underline {
+    display: none;
+
+  }
+
+  .roro-kgt-quote {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.4rem;
+    font-weight: 500;
+    line-height: 1.5;
+    color: #333;
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .roro-kgt-cards-heading {
+    font-family: var(--font-sans);
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--color-dark-green);
+    margin: 24px 0 20px 0;
+    text-align: left;
+    position: relative;
+    padding-bottom: 0.5rem;
+    grid-column: 1 / -1;
+  }
+
+  .roro-kgt-cards-heading::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 30px;
+    height: 1px;
+    background-color: var(--color-light-gold);
+  }
+
+  .roro-kgt-cards {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+
+  .roro-kgt-thumb {
+    height: 120px;
+  }
+
+  .roro-kgt-card h4 {
+    font-size: 1rem;
+    margin: 1rem 1rem 0.5rem;
+  }
+
+  .roro-kgt-card p {
+    font-size: 0.9rem;
+    margin: 0 1rem 1rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .roro-kgt-header {
+    min-height: 60vh;
+    padding: 24px 16px 40px 16px;
+  }
+
+  .roro-kgt-mobile-content {
+    padding: 35px 16px;
+  }
+
+  .roro-kgt-title {
+    font-size: 1.9rem;
+  }
+
+  .roro-kgt-underline {
+    width: 150px;
+    height: 2px;
+  }
+
+  .roro-kgt-quote {
+    font-size: 1.4rem;
+    line-height: 1.6;
+  }
+
+  .roro-kgt-cards {
+    gap: 1rem;
+  }
+
+  .roro-kgt-thumb {
+    height: 100px;
+  }
+
+  .roro-kgt-card h4 {
+    font-size: 0.95rem;
+    margin: 0.75rem 0.75rem 0.25rem;
+  }
+
+  .roro-kgt-card p {
+    font-size: 0.85rem;
+    margin: 0 0.75rem 0.75rem;
+  }
+}

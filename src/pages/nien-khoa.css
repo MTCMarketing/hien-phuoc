@@ -1,0 +1,174 @@
+.nien-khoa-page {
+  min-height: 100vh;
+}
+
+.page-header {
+  height: 60vh;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.header-content {
+  text-align: center;
+  color: white;
+  z-index: 2;
+}
+
+.header-content h1 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.header-content h2 {
+  font-size: 1.8rem;
+  font-weight: 400;
+  white-space: pre-line;
+}
+
+.nien-khoa-content {
+  padding: 4rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.block {
+  margin-bottom: 6rem;
+}
+
+.block-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.block-header h2 {
+  font-size: 2rem;
+  color: #E6B422;
+  margin-bottom: 2rem;
+}
+
+.block-image {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+}
+
+.block-image.mobile {
+  display: none;
+}
+
+.schedule-section h3 {
+  font-size: 1.5rem;
+  margin-bottom: 2rem;
+  text-align: center;
+  color: #333;
+}
+
+.schedule-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.schedule-item {
+  background: white;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+  border-left: 4px solid #E6B422;
+}
+
+.schedule-item h4 {
+  font-size: 1.2rem;
+  color: #E6B422;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.schedule-item ul {
+  list-style: none;
+  padding: 0;
+}
+
+.schedule-item li {
+  padding: 0.5rem 0;
+  color: #555;
+  font-size: 1rem;
+}
+
+.courses-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 2rem;
+}
+
+.course-card {
+  background: white;
+  padding: 2.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.course-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+}
+
+.course-card h3 {
+  font-size: 1.3rem;
+  color: #E6B422;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.course-card p {
+  color: #666;
+  line-height: 1.6;
+  font-size: 1rem;
+}
+
+@media (max-width: 768px) {
+  .page-header {
+    height: 50vh;
+  }
+  
+  .header-content h1 {
+    font-size: 1.8rem;
+  }
+  
+  .header-content h2 {
+    font-size: 1.4rem;
+  }
+  
+  .nien-khoa-content {
+    padding: 2rem 1rem;
+  }
+  
+  .block-image.desktop {
+    display: none;
+  }
+  
+  .block-image.mobile {
+    display: block;
+  }
+  
+  .schedule-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .courses-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .schedule-item,
+  .course-card {
+    padding: 1.5rem;
+  }
+}

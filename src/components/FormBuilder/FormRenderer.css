@@ -1,0 +1,109 @@
+.form-grid-renderer {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    margin-bottom: 2rem;
+    width: 100%;
+}
+
+@media (max-width: 768px) {
+    .form-grid-renderer {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+    }
+}
+
+/* Match the project's form-group style */
+.form-grid-renderer .form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-grid-renderer label {
+    font-family: inherit;
+    font-size: 0.95rem;
+    margin-bottom: 0.5rem;
+    color: var(--color-dark-green, #1a2a24);
+    font-weight: 600;
+    display: block;
+}
+
+.form-grid-renderer input:not([type="radio"]):not([type="checkbox"]),
+.form-grid-renderer select,
+.form-grid-renderer textarea {
+    height: 48px;
+    border: 1px solid var(--color-border, #dee2e6);
+    background-color: white;
+    padding: 0 1rem;
+    font-size: 0.9rem;
+    border-radius: 4px;
+    color: var(--color-charcoal, #2c3e36);
+    transition: all 0.2s ease;
+    width: 100%;
+}
+
+.form-grid-renderer textarea {
+    height: auto;
+    padding: 1rem;
+    min-height: 100px;
+}
+
+.form-grid-renderer input:focus,
+.form-grid-renderer select:focus,
+.form-grid-renderer textarea:focus {
+    outline: none;
+    border-color: var(--color-gold, #E6B422);
+    box-shadow: 0 0 0 2px rgba(230, 180, 34, 0.1);
+}
+
+.form-grid-renderer .radio-group {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+    height: 48px;
+    padding: 0 0.5rem;
+}
+
+.form-grid-renderer .radio-group label {
+    font-size: 0.9rem !important;
+    display: flex !important;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 400 !important;
+    color: var(--color-charcoal, #2c3e36);
+    cursor: pointer;
+    margin-bottom: 0 !important;
+}
+
+.form-grid-renderer input[type="radio"],
+.form-grid-renderer input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    cursor: pointer;
+}
+
+/* Use system colors if variables not available */
+.form-grid-renderer {
+    --color-dark-green: #1a2a24;
+    --color-gold: #E6B422;
+    --color-charcoal: #2c3e36;
+    --color-border: #dee2e6;
+}
+
+.form-grid-renderer.disabled {
+    opacity: 0.8;
+}
+
+.form-grid-renderer.disabled input,
+.form-grid-renderer.disabled select,
+.form-grid-renderer.disabled textarea {
+    background-color: #f9fafb;
+    cursor: not-allowed;
+}
+
+.help-text-hint {
+    display: block;
+    font-style: italic;
+    opacity: 0.8;
+}

@@ -1,0 +1,534 @@
+/* programs.css - Updated for horizontal lecture layout */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --color-ivory: #f9f7f2;
+  --color-off-white: #f5f3ee;
+  --color-gold: #E6B422;
+  --color-saffron: #e6b422;
+  --color-light-gold: #f4e9cd;
+  --color-charcoal: #2c3e36;
+  --color-dark-green: #1a2a24;
+  --color-medium-gray: #6c757d;
+  --color-light-gray: #e9ecef;
+  --color-border: #dee2e6;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Programs Section */
+.programs-section {
+  padding: 5rem 0;
+  background-color: var(--color-off-white);
+  font-family: var(--font-sans);
+}
+
+.programs-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;
+}
+
+/* Program Block */
+.program-block {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  /* align-items: stretch; is default for grid, allows equal height */
+}
+
+.program-block.reverse {
+  direction: rtl;
+}
+
+.program-block.reverse .program-content {
+  direction: ltr;
+}
+
+/* Image Area */
+.program-image {
+  height: 100%;
+  /* Fill the grid cell height */
+  min-height: 500px;
+  /* Ensure visual impact even with short content */
+  max-height: 85vh;
+  /* Optional: cap it so it doesn't get absurdly tall if content is huge on huge screens? No, user wants content to not extend beyond image. */
+  overflow: hidden;
+  background-color: var(--color-light-gray);
+  position: relative;
+}
+
+.program-image-content {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.5s ease;
+}
+
+.program-image:hover .program-image-content {
+  transform: scale(1.02);
+}
+
+.image-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--color-off-white) 0%, var(--color-light-gray) 100%);
+}
+
+.placeholder-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--color-medium-gray);
+}
+
+.placeholder-content svg {
+  width: 64px;
+  height: 64px;
+  margin-bottom: 1rem;
+}
+
+.placeholder-content span {
+  font-size: 0.9rem;
+  font-weight: 300;
+  letter-spacing: 0.5px;
+  text-align: center;
+  max-width: 200px;
+}
+
+/* Content Area */
+.program-content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0;
+}
+
+.program-header {
+  margin-bottom: 2.5rem;
+}
+
+.program-title {
+  font-family: var(--font-serif);
+  font-size: 2.5rem;
+  font-weight: 400;
+  color: var(--color-dark-green);
+  line-height: 1.2;
+  margin-bottom: 1rem;
+  position: relative;
+  padding-bottom: 0.75rem;
+}
+
+.program-title::after {
+  content: '';
+  position: absolute;
+  bottom: -20px;
+  left: 0;
+  width: 360px;
+  height: 5px;
+  background-color: var(--color-gold);
+}
+
+.program-description {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--color-charcoal);
+  font-weight: 300;
+  margin-top: 0.5rem;
+}
+
+/* Program Links */
+.program-links {
+  margin-bottom: 3rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.links-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.link-item {
+  margin-bottom: 0.85rem;
+}
+
+.link-item:last-child {
+  margin-bottom: 0;
+}
+
+.program-link {
+  display: inline-block;
+  font-size: 1rem;
+  color: var(--color-charcoal);
+  text-decoration: none;
+  padding: 0.25rem 0;
+  transition: all 0.2s ease;
+  position: relative;
+  padding-left: 1.25rem;
+}
+
+.program-link::before {
+  content: '›';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-gold);
+  font-size: 1.2rem;
+  transition: transform 0.2s ease;
+}
+
+.program-link:hover {
+  color: var(--color-gold);
+  padding-left: 1.5rem;
+}
+
+.program-link:hover::before {
+  transform: translateY(-50%) translateX(4px);
+}
+
+/* Lectures Section - Updated for horizontal layout */
+.lectures-section {
+  margin-top: auto;
+}
+
+.lectures-heading {
+  font-family: var(--font-sans);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-dark-green);
+  margin-bottom: 1.5rem;
+  position: relative;
+  padding-bottom: 0.5rem;
+}
+
+.lectures-heading::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 40px;
+  height: 1px;
+  background-color: var(--color-light-gold);
+}
+
+/* Horizontal lecture grid */
+.lectures-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.lecture-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--color-border);
+  background-color: white;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  /* Remove underline for link card */
+  color: inherit;
+}
+
+.lecture-card:hover {
+  border-color: var(--color-light-gold);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+}
+
+.lecture-thumbnail {
+  width: 100%;
+  height: 140px;
+  overflow: hidden;
+  background-color: var(--color-light-gray);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lecture-thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.lecture-card:hover .lecture-thumb-img {
+  transform: scale(1.05);
+}
+
+.lecture-thumb-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--color-off-white) 0%, var(--color-light-gray) 100%);
+  color: var(--color-medium-gray);
+}
+
+.lecture-thumb-placeholder svg {
+  width: 40px;
+  height: 40px;
+}
+
+.lecture-card-content {
+  padding: 1.25rem;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.lecture-title {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-dark-green);
+  line-height: 1.3;
+  margin-bottom: 0rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  height: 2.6em;
+  /* Allow 2 lines */
+}
+
+.lecture-subtitle {
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: var(--color-medium-gray);
+  margin-bottom: 0rem;
+  font-weight: 300;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  flex-grow: 1;
+}
+
+
+
+/* Responsive Design */
+@media (max-width: 992px) {
+  .programs-container {
+    gap: 3.5rem;
+  }
+
+  .program-block {
+    gap: 2.5rem;
+  }
+
+  .program-title {
+    font-size: 2rem;
+  }
+
+  .program-image {
+    height: 100%;
+    min-height: 450px;
+  }
+
+  .lecture-thumbnail {
+    height: 130px;
+  }
+}
+
+@media (max-width: 768px) {
+  .program-block {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .program-title::after {
+    display: none;
+  }
+
+  .program-block.reverse {
+    direction: ltr;
+  }
+
+  .program-image {
+    height: 300px;
+    order: -1;
+  }
+
+  .programs-container {
+    padding: 0 1.5rem;
+    gap: 3rem;
+  }
+
+  .programs-section {
+    padding: 4rem 0;
+  }
+
+  .program-title {
+    font-size: 1.75rem;
+  }
+
+  .lectures-heading {
+    font-size: 1.15rem;
+  }
+
+  .lectures-grid {
+    gap: 1.25rem;
+  }
+
+  .lecture-thumbnail {
+    height: 120px;
+  }
+
+  .lecture-card-content {
+    padding: 1rem;
+  }
+}
+
+@media (max-width: 576px) {
+
+  /* Keep 2x2 grid on mobile for lecture cards */
+  .lectures-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .lecture-thumbnail {
+    height: 100px;
+  }
+
+  .lecture-title {
+    font-size: 0.85rem;
+    height: 2.6em;
+  }
+
+  .lecture-subtitle {
+    font-size: 0.8rem;
+  }
+
+  .lecture-card-content {
+    padding: 0.75rem;
+  }
+}
+
+/* MOBILE OVERLAY STYLES */
+.program-mobile-overlay {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .program-mobile-overlay {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    top: 0;
+    padding: 2.5rem 1.5rem;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.4) 40%, transparent 100%);
+    z-index: 5;
+    pointer-events: none;
+    /* Allow clicks to pass through if needed, but the links should be clickable */
+  }
+
+  .program-mobile-overlay * {
+    pointer-events: auto;
+  }
+
+  .program-mobile-title {
+    font-family: var(--font-serif);
+    font-size: 2.2rem;
+    color: var(--color-gold);
+    line-height: 1.1;
+    margin-bottom: 2rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 500;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  }
+
+  .mobile-links-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .mobile-link-item {
+    margin-bottom: 1.25rem;
+  }
+
+  .program-mobile-link {
+    color: white;
+    text-decoration: none;
+    font-size: 1.05rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-weight: 300;
+    transition: color 0.3s ease;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  }
+
+  .program-mobile-link::after {
+    content: '›';
+    color: var(--color-gold);
+    font-size: 1.5rem;
+    line-height: 1;
+  }
+
+  .program-mobile-link:hover {
+    color: var(--color-gold);
+  }
+
+  /* Hide desktop parts on mobile */
+  .program-content .program-header,
+  .program-content .program-links {
+    display: none;
+  }
+
+  .program-image {
+    height: 70vh !important;
+    min-height: 450px;
+  }
+
+  .programs-section {
+    padding-top: 2rem;
+    /* Added some space from the top as requested */
+  }
+
+  .programs-container {
+    padding: 0;
+    gap: 0;
+  }
+
+  .program-block {
+    margin-bottom: 3rem;
+  }
+
+  .program-content {
+    padding: 2rem 1.5rem;
+  }
+}
+
+
+/* For screens between 577px and 768px, keep 2 columns but adjust spacing */
+@media (min-width: 577px) and (max-width: 768px) {
+  .lectures-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .lecture-thumbnail {
+    height: 110px;
+  }
+}

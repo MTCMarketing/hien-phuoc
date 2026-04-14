@@ -1,0 +1,11 @@
+node_modules/
+.cache/
+public
+src/gatsby-types.d.ts
+package-lock.json
+
+.envs/
+.env
+.env.local
+.env.production
+.env.development

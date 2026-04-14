@@ -1,0 +1,204 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --color-ivory: #f9f7f2;
+  --color-off-white: #f5f3ee;
+  --color-gold: #E6B422;
+  --color-saffron: #e6b422;
+  --color-light-gold: #f4e9cd;
+  --color-charcoal: #2c3e36;
+  --color-dark-green: #1a2a24;
+  --color-medium-gray: #6c757d;
+  --color-light-gray: #e9ecef;
+  --color-border: #dee2e6;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.loi-wrapper {
+  background-color: var(--color-off-white);
+  padding: 5rem 0;
+  font-family: var(--font-sans);
+}
+
+/* CONTAINER */
+.loi-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  position: relative;
+}
+
+/* CLEAR FLOAT AFTER CONTENT */
+.loi-container::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+/* IMAGE — FLOAT RIGHT (KEY CHANGE) */
+.loi-image {
+  float: right;
+  width: 500px;
+  margin: 0 0 2rem 3rem;
+  border-radius: 8px;
+  overflow: hidden;
+  
+}
+
+.loi-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.loi-image:hover img {
+  transform: scale(1.02);
+}
+
+/* TEXT — NO FORCED MARGIN */
+.loi-text {
+  font-family: var(--font-sans);
+  color: var(--color-charcoal);
+  font-size: 1.25rem;
+  /* line-height: 1.7; */
+  font-weight: 400;
+}
+
+/* TYPOGRAPHY */
+.loi-title {
+  font-family: var(--font-serif);
+  font-size: 2.5rem;
+  font-weight: 600;
+  color: var(--color-dark-green);
+  margin-bottom: 2rem;
+  position: relative;
+  padding-bottom: 1rem;
+}
+
+
+
+.loi-greeting {
+  margin-bottom: 1.5rem;
+  font-weight: 500;
+  color: var(--color-dark-green);
+}
+
+.loi-text p {
+  margin-bottom: 1.5rem;
+  text-align: justify;
+
+}
+
+.loi-closing {
+  margin-top: 2rem;
+
+  color: var(--color-dark-green);
+}
+
+/* SIGNATURE */
+.loi-signature-block {
+  margin-top: 3rem;
+  text-align: right;
+  font-size: 1.40rem;
+  line-height: 1.6;
+  color: var(--color-charcoal);
+  padding: 2rem;
+ 
+  border-radius: 0 8px 8px 0;
+}
+
+.loi-signature-name {
+  margin-top: 1rem;
+ 
+  color: var(--color-dark-green);
+  
+  font-size: 1.1rem;
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+  .loi-container {
+    padding: 0 1.5rem;
+  }
+  
+  .loi-image {
+    width: 450px;
+    margin-left: 2.5rem;
+  }
+  
+  .loi-title {
+    font-size: 2.2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .loi-wrapper {
+    padding: 4rem 0;
+  }
+
+  .loi-container {
+    display: flex;
+    flex-direction: column;
+    padding: 0 1.5rem;
+  }
+
+  .loi-image {
+    float: none;
+    width: 100%;
+    margin: 2rem 0;
+    order: 2;
+  }
+
+  .loi-image img {
+    content: url('/images/image_26.png');
+  }
+
+  .loi-title {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .loi-title::after {
+    width: 80px;
+    height: 3px;
+  }
+
+  .loi-text {
+    font-size: 1.1rem;
+  }
+
+  .loi-signature-block {
+    text-align: left;
+    padding: 1.5rem;
+    margin-top: 2rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .loi-wrapper {
+    padding: 3rem 0;
+  }
+
+  .loi-container {
+    padding: 0 1rem;
+  }
+
+  .loi-title {
+    font-size: 1.75rem;
+  }
+
+  .loi-text {
+    font-size: 1.05rem;
+  }
+
+  .loi-signature-block {
+    padding: 0.25rem;
+    font-size: 1rem;
+  }
+
+  .loi-signature-name {
+    font-size: 1rem;
+  }
+}

@@ -1,0 +1,181 @@
+/* Legal Pages Common Styles - Brand Aligned */
+
+.legal-wrapper {
+    min-height: 100vh;
+    background: #f8f9fa;
+    color: #111827;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    padding: 60px 20px;
+    line-height: 1.6;
+}
+
+.legal-container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    padding: 48px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.legal-header {
+    border-bottom: 2px solid #E6B422;
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+}
+
+.legal-title {
+    font-size: 36px;
+    font-weight: 800;
+    color: #111827;
+    margin: 0;
+    letter-spacing: -0.025em;
+}
+
+.legal-last-updated {
+    color: #6b7280;
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+.legal-content h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #111827;
+    margin: 32px 0 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.legal-content h2::before {
+    content: '';
+    display: inline-block;
+    width: 4px;
+    height: 24px;
+    background: #E6B422;
+    border-radius: 2px;
+}
+
+.legal-content p {
+    margin-bottom: 16px;
+    color: #374151;
+}
+
+.legal-content ul {
+    margin: 0 0 24px 24px;
+    padding: 0;
+}
+
+.legal-content li {
+    margin-bottom: 8px;
+    color: #374151;
+}
+
+.legal-footer {
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid #e5e7eb;
+    text-align: center;
+}
+
+.legal-back-link {
+    color: #d4a01f;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.legal-back-link:hover {
+    color: #E6B422;
+    text-decoration: underline;
+}
+
+/* Cookie Banner Styles */
+.cookie-banner {
+    position: fixed;
+    bottom: 24px;
+    left: 24px;
+    right: 24px;
+    max-width: 500px;
+    background: #111827;
+    color: white;
+    padding: 20px 24px;
+    border-radius: 16px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    z-index: 9999;
+    animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(100px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.cookie-text {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #d1d5db;
+}
+
+.cookie-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.cookie-btn-accept {
+    padding: 10px 20px;
+    background: #E6B422;
+    color: #111827;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.cookie-btn-accept:hover {
+    background: #d4a01f;
+}
+
+.cookie-btn-manage {
+    padding: 10px 20px;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    transition: background 0.2s;
+}
+
+.cookie-btn-manage:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+@media (max-width: 640px) {
+    .legal-container {
+        padding: 32px 24px;
+    }
+
+    .cookie-banner {
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+    }
+}
